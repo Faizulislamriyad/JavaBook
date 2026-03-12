@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#0b3b5c">
+  <title>Application Devlopment Using Java | Ch1</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- chapter badge (big round number on the right) ----- */
+    .chapter-badge {
+      position: absolute;
+      right: 80px;        /* sits left of the dots button */
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e76f00;
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 800;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(231,111,0,0.4);
+      border: 3px solid rgba(255,255,255,0.3);
+      font-family: 'Inter', sans-serif;
+      z-index: 60;        /* above the dots button if needed */
+    }
+    @media (max-width: 650px) {
+      .chapter-badge {
+        right: 60px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.8rem;
+      }
+    }
+    /* current chapter display now only shows name (number removed) */
+    .current-chapter {
+      font-size: clamp(1.1rem, 4vw, 1.4rem);
+      font-weight: 600;
+      color: #f0f4fa;
+      padding: 0 0 8px 0;
+      text-align: center;
+      display: block;
+      position: relative;
+    }
+    .current-chapter::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #e76f00, #ffb26b);
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+    .current-chapter:hover::after {
+      width: 140px;
+    }
+  </style>
+</head>
+<body>
+  <!-- premium header with sticky & glass -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <span class="brand"><i class="fa-brands fa-java"></i> Java Programming</span>
+        <!-- chapter number badge (will be filled by script) -->
+        <div class="chapter-badge" id="chapterBadge">1</div>
+        <div class="dots-wrapper">
+          <button class="chapter-dots-btn" id="chapterDotsBtn" aria-label="chapter list">
+            <i class="fa-solid fa-book"></i>
+          </button>
+          <div class="chapter-dropdown" id="chapterDropdown">
+            <ul>
+              <li data-url="ch1.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ১ · ক্লাস এবং অবজেক্ট</li>
+              <li data-url="ch2.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ২ · মেথড</li>
+              <li data-url="ch3.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৩ · জাভাতে অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং (OPP)</li>
+              <li data-url="ch4.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৪ · স্ট্রিংস এবং ক্যারেক্টর</li>
+              <li data-url="ch5.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৫ · এক্সপ্রেশন হ্যান্ডেলিং</li>
+              <li data-url="ch6.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৬ · জাভা ডাটাবেস সংযোগ</li>
+              <li data-url="ch7.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৭ · সুইং</li>
+              <li data-url="ch8.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৮ · সার্ভলেট</li>
+              <li data-url="ch9.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৯ · ইভেন্ট হ্যান্ডেলিং</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="current-chapter" id="currentChapterDisplay">
+        <i class="fas fa-list-ul" style="margin-right: 8px;"></i> সূচিপত্র
+      </div>
+    </div>
+  </header>
+
+  <!-- tab navigation (premium) with data-url attributes for navigation -->
+  <div class="tab-bar">
+    <div class="tab-container">
+      <div class="tab active" data-tab="ch" data-url="ch1.html"><i class="fa-solid fa-book-open"></i> Chapter</div>
+      <div class="tab" data-tab="questions" data-url="question.html"><i class="fas fa-question-circle"></i> questions</div>
+      <div class="tab" data-tab="preparation" data-url="preparation.html"><i class="fas fa-clipboard-list"></i> preparation</div>
+    </div>
+  </div>
+
+  <!-- main content — premium placeholder -->
+  <main class="container">
+    <div class="content-placeholder">
+      <h3>অধ্যায়ের বিষয়বস্তু শীঘ্রই আসছে</h3>
+      <p>এখানে java প্রোগ্রাম ও বিস্তারিত আলোচনা যুক্ত হবে। <br> এই মুহূর্তে হেডার ও ফুটার প্রস্তুত — প্রিমিয়াম ফিল যোগ করা হয়েছে।</p>
+    </div>
+
+    <!-- sample code cards (premium) -->
+    <div class="demo-mini">
+      <div class="demo-card">
+        <p><i class="fas fa-code" style="color:#ff9f4b;"></i> public class Hello {<br>&nbsp;&nbsp;public static void main() {<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(“জাভা প্রোগ্রামিং”);<br>&nbsp;&nbsp;}<br>}</p>
+      </div>
+      <div class="demo-card">
+        <p><i class="fas fa-code" style="color:#ff9f4b;"></i> // factorial<br> static int fact(int n) {<br>&nbsp;&nbsp;return (n<=1)?1:n*fact(n-1);<br>}</p>
+      </div>
+      <div class="demo-card">
+        <p><i class="fas fa-code" style="color:#ff9f4b;"></i> // lambda <br> list.forEach(<br>&nbsp;&nbsp;System.out::println);</p>
+      </div>
+    </div>
+    <p class="footnote"><i class="fas fa-sparkles"></i><i class="fas fa-sparkles"></i></p>
+  </main>
+
+  <!-- premium footer (same as index) -->
+  <footer class="footer">
+    <div class="container">
+      <small><strong>Pore lekhmu</strong></small>
+      <div class="footer-links">
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fas fa-lock"></i> privacy</a>
+        <a href="#"><i class="fas fa-crown" style="color:#e76f00;"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ----- dropdown toggle and navigation (fixed) -----
+      const dotsBtn = document.getElementById('chapterDotsBtn');
+      const dropdown = document.getElementById('chapterDropdown');
+      const currentDisplay = document.getElementById('currentChapterDisplay');
+      const chapterBadge = document.getElementById('chapterBadge');
+
+      // Toggle dropdown
+      dotsBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('show');
+      });
+
+      // Prevent closing when clicking inside dropdown
+      dropdown.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+
+      // Navigate to chapter when an item is clicked
+      const chapterItems = dropdown.querySelectorAll('li');
+      chapterItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const url = this.dataset.url;
+          if (url) {
+            window.location.href = url;
+          }
+        });
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!dotsBtn.contains(event.target) && !dropdown.contains(event.target)) {
+          dropdown.classList.remove('show');
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      });
+
+      // ----- Set current chapter name & badge based on current page -----
+      function setCurrentChapterFromPage() {
+        const path = window.location.pathname;
+        const filename = path.split('/').pop(); // e.g. "ch1.html"
+
+        // Find the matching dropdown item
+        let matchedItem = null;
+        chapterItems.forEach(item => {
+          if (item.dataset.url === filename) {
+            matchedItem = item;
+          }
+        });
+
+        if (matchedItem) {
+          // Extract chapter number from filename (e.g., "ch1.html" -> "1")
+          const chapterNum = filename.replace(/[^0-9]/g, ''); // removes non-digits
+          chapterBadge.textContent = chapterNum;
+          chapterBadge.style.display = 'flex'; // ensure visible
+
+          // Get full text from the item, e.g. "১ · ক্লাস এবং অবজেক্ট"
+          const fullText = matchedItem.innerText.trim();
+          // Split on '·' and take the part after it (the name)
+          let chapterName = fullText;
+          if (fullText.includes('·')) {
+            chapterName = fullText.split('·')[1].trim();
+          } else {
+            // fallback: remove leading numbers if no dot
+            chapterName = fullText.replace(/^[\d০-৯]+[\s.·]*/, '');
+          }
+
+          // Update the centered display (with icon, without number)
+          currentDisplay.innerHTML = `<i class="fas fa-book-open" style="margin-right: 8px; color:#e76f00;"></i> ${chapterName}`;
+        } else {
+          // Not a chapter page (e.g., index, question.html, preparation.html) – hide badge and show generic text
+          chapterBadge.style.display = 'none';
+          currentDisplay.innerHTML = `<i class="fas fa-list-ul" style="margin-right: 8px;"></i> সূচিপত্র`;
+        }
+      }
+      setCurrentChapterFromPage();
+
+      // ----- tabs: navigation and active state based on current url -----
+      const tabs = document.querySelectorAll('.tab');
+      
+      // Function to set active tab based on current page filename
+      function setActiveTabFromPage() {
+        const path = window.location.pathname;
+        const filename = path.split('/').pop();
+        
+        tabs.forEach(tab => {
+          const tabUrl = tab.dataset.url;
+          if (tabUrl === filename) {
+            tab.classList.add('active');
+          } else {
+            tab.classList.remove('active');
+          }
+        });
+      }
+      
+      // Navigate on tab click
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function(e) {
+          e.preventDefault();  // no default action, we control navigation
+          const url = this.dataset.url;
+          if (url) {
+            window.location.href = url;
+          }
+          // active class will be set after page loads by setActiveTabFromPage
+        });
+      });
+
+      // Set active tab on page load
+      setActiveTabFromPage();
+
+    })();
+  </script>
+</body>
+</html>

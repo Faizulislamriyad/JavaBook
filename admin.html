@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus QA · admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="QA.css">
+</head>
+<body>
+<div class="glass-panel">
+  <div class="header-row">
+    <h1><i class="fas fa-shield-halved"></i> admin console</h1>
+    <div class="action-links">
+      <a href="question.html" class="btn-outline"><i class="fas fa-globe"></i> public view</a>
+      <button id="logoutBtn" class="btn-outline"><i class="fas fa-sign-out-alt"></i> logout</button>
+    </div>
+  </div>
+
+  <!-- login area -->
+  <div id="loginArea" class="login-card">
+    <h2><i class="fas fa-lock"></i> admin login</h2>
+    <input type="email" id="emailInput" class="input-field" placeholder="admin@example.com">
+    <input type="password" id="passwordInput" class="input-field" placeholder="••••••••">
+    <button id="loginBtn" class="btn-solid" style="width:100%;"><i class="fas fa-arrow-right-to-bracket"></i> login</button>
+    <div id="loginMessage" class="message"></div>
+  </div>
+
+  <!-- admin panel -->
+  <div id="adminPanel" style="display: none;">
+    <div class="admin-sections">
+      <!-- left: add new question -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-plus-circle"></i> add question</div>
+        <div class="meta-row">
+          <input type="text" id="bookPageInput" class="input-field" placeholder="Book page (e.g. 42)" maxlength="50">
+          <input type="text" id="chapterInput" class="input-field" placeholder="Chapter (e.g. 3)" maxlength="50">
+        </div>
+        <div class="meta-row">
+          <input type="text" id="qnNoInput" class="input-field" placeholder="Qn No (e.g. 5)" maxlength="20">
+          <input type="number" id="ratingInput" class="input-field" placeholder="Rating (1-5)" min="1" max="5" step="1">
+        </div>
+        <input type="text" id="questionInput" class="input-field" placeholder="Question text" maxlength="300">
+        <textarea id="answerInput" rows="4" class="input-field" placeholder="Answer..." style="resize:vertical;"></textarea>
+        <!-- new code field with tab support -->
+        <textarea id="codeInput" rows="4" class="input-field" placeholder="Code snippet (optional) · Tab works" style="resize:vertical; font-family: monospace;"></textarea>
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+          <button id="addQuestionBtn" class="btn-solid"><i class="fas fa-cloud-upload-alt"></i> publish</button>
+          <span id="formMessage" style="font-size:0.9rem;"></span>
+        </div>
+      </div>
+
+      <!-- right: manage existing -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-list-ul"></i> manage <span id="counterBadge" style="background: #273c66; color:white; padding:0.2rem 1rem; border-radius:40px; margin-left:0.8rem; font-size:0.9rem;">0</span></div>
+        <div id="adminQuestionsList" class="question-list">
+          <div class="empty-state" style="padding:2rem;">loading...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal">
+  <div class="modal-card">
+    <h3><i class="fas fa-edit"></i> edit question</h3>
+    <div class="meta-row">
+      <input type="text" id="editBookPage" class="input-field" placeholder="Book page">
+      <input type="text" id="editChapter" class="input-field" placeholder="Chapter">
+    </div>
+    <div class="meta-row">
+      <input type="text" id="editQnNo" class="input-field" placeholder="Qn No">
+      <input type="number" id="editRating" class="input-field" placeholder="Rating (1-5)" min="1" max="5">
+    </div>
+    <input type="text" id="editQuestion" class="input-field" placeholder="Question">
+    <textarea id="editAnswer" rows="4" class="input-field" placeholder="Answer" style="resize:vertical;"></textarea>
+    <!-- edit code field -->
+    <textarea id="editCode" rows="4" class="input-field" placeholder="Code snippet" style="resize:vertical; font-family: monospace;"></textarea>
+    <div class="modal-actions">
+      <button id="cancelEditBtn" class="btn-outline">cancel</button>
+      <button id="saveEditBtn" class="btn-solid">save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

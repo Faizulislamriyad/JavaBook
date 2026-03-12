@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus QA · public</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="QA.css">
+  <!-- Atom One Dark theme for Highlight.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <div class="glass-panel">
+    <div class="header-row">
+      <h1><i class="fas fa-comments"></i> public Q&A</h1>
+      <a href="admin.html" class="login-button"><i class="fas fa-lock"></i> admin login</a>
+    </div>
+
+    <div class="search-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Filter questions or answers...">
+    </div>
+
+    <div id="questionsContainer" class="questions-container">
+      <div class="empty-state"><i class="fas fa-spinner fa-pulse"></i> loading questions...</div>
+    </div>
+
+    <div class="footer-stats">
+      <span class="badge-live"><i class="fas fa-circle"></i> realtime updates</span>
+      <span id="questionCounter">0 entries</span>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="question.js"></script>
+</body>
+</html>

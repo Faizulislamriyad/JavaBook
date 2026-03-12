@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#0b3b5c">
+  <title>Java Programming · সূচিপত্র</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* small footer touch-ups */
+    .footer {
+      background: rgba(10, 18, 28, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem 0;
+      border-top: 2px solid rgba(231, 111, 0, 0.3);
+    }
+    .footer .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .footer-info small {
+      color: #b0c4de;
+      font-size: 0.95rem;
+    }
+    .footer-info strong {
+      color: #fff;
+      font-weight: 600;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .footer-links a {
+      color: #b0c4de;
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-links a:hover {
+      color: #e76f00;
+      transform: translateY(-3px);
+    }
+    @media (max-width: 650px) {
+      .footer .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
+      }
+    }
+    .toc-chapter {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <span class="brand"><i class="fa-brands fa-java"></i> &nbsp;Java Programming</span>
+        <div class="dots-wrapper">
+          <button class="chapter-dots-btn" id="chapterDotsBtn" aria-label="chapter list">
+            <i class="fa-solid fa-book"></i>
+          </button>
+          <div class="chapter-dropdown" id="chapterDropdown">
+            <ul>
+              <li data-url="ch1.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ১ · ক্লাস এবং অবজেক্ট</li>
+              <li data-url="ch2.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ২ · মেথড</li>
+              <li data-url="ch3.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৩ · জাভাতে অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং (OPP)</li>
+              <li data-url="ch4.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৪ · স্ট্রিংস এবং ক্যারেক্টর</li>
+              <li data-url="ch5.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৫ · এক্সপ্রেশন হ্যান্ডেলিং</li>
+              <li data-url="ch6.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৬ · জাভা ডাটাবেস সংযোগ</li>
+              <li data-url="ch7.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৭ · সুইং</li>
+              <li data-url="ch8.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৮ · সার্ভলেট</li>
+              <li data-url="ch9.html"><i class="fas fa-book-open" style="color:#e76f00;"></i> ৯ · ইভেন্ট হ্যান্ডেলিং</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="current-chapter" id="currentChapterDisplay">
+        <i class="fas fa-list-ul" style="margin-right: 8px;"></i>&nbsp;সূচিপত্র
+      </div>
+    </div>
+  </header>
+
+  <!-- মূল কন্টেন্ট – বিস্তারিত সূচিপত্র (TOC) -->
+  <main class="container">
+    <h1 class="cover-headline"><i class="fa-solid fa-book-open"></i> সম্পূর্ণ সিলেবাস</h1>
+    <div class="toc">
+      <!-- অধ্যায় ১: ক্লাস এবং অবজেক্ট -->
+      <div class="toc-chapter" data-chapter="1">
+        <h2 class="toc-chapter-title"><i class="fas fa-cube"></i> অধ্যায় ১: ক্লাস এবং অবজেক্ট</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">1.1 জাভা প্রোগ্রামিং  এ ক্লাস, অবজেক্ট এবং মেথড...
+            <ul class="toc-subsections">
+              <li class="toc-subsection">1.1.1 ক্লাস</li>
+              <li class="toc-subsection">1.1.2 অবজেক্ট</li>
+              <li class="toc-subsection">1.1.3 মেথড</li>
+            </ul>
+          </li>
+          <li class="toc-section">1.2 জাভা প্রোগ্রামিং এ ক্লাস, অবজেক্ট এবং মেথড ঘোষণার সিনট্যাক্স... 
+            <ul class="toc-subsections">
+              <li class="toc-subsection">1.2.1 ক্লাস ঘোষণার সিনট্যাক্স</li>
+              <li class="toc-subsection">1.2.2 অবজেক্ট ঘোষণার সিনট্যাক্স </li>
+              <li class="toc-subsection">1.2.3 ক্লাস মেম্বার এক্সেসিং</li>
+              <li class="toc-subsection">1.2.4 মেথড ঘোষণার সিনট্যাক্স</li>
+              <li class="toc-subsection">1.2.5 ক্লাস এবং অবজেক্ট এর মধ্যে পার্থক্য। </li>
+              <li class="toc-subsection">1.2.6 ক্লাস এবং অবজেক্ট সম্পর্কিত জাভা প্রোগ্রাম। </li>
+            </ul>
+          </li>
+          <li class="toc-section">1.3 অবজেক্ট রেফারেন্স ভ্যারিয়েবল অ্যাসাইন করার পদ্ধতি...</li>
+          <li class="toc-section">1.4 ক্রিয়েশনাল ডিজাইন প্যাটার্ন...</li>
+        </ul>
+      </div>
+      <!-- অধ্যায় ২: মেথড -->
+      <div class="toc-chapter" data-chapter="2">
+        <h2 class="toc-chapter-title"><i class="fas fa-cogs"></i> অধ্যায় ২: মেথড</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">2.1 ক্লাসে মেথড সংযোজনের প্রক্রিয়া... 
+            <ul class="toc-subsections">
+              <li class="toc-subsection">2.1.1 মেথড ব্যবহারের সুবিধাসমূহ</li>
+              <li class="toc-subsection">2.1.2 মেথড সম্পর্কিত কিছু উদহারণ </li>
+            </ul>
+          </li>
+          <li class="toc-section">2.2 জাভা প্রোগ্রামিং এ মেথড ওভারলোডিং...</li>
+          <li class="toc-section">2.3 জাভা প্রোগ্রামিং এ কন্সটাক্টর মেথড... 
+            <ul class="toc-subsections">
+              <li class="toc-subsection">2.3.1 মেথড এবং কন্সটাক্টর ব্যবহার করে জাভা প্রোগ্রাম</li>
+            </ul>
+          </li>
+          <li class="toc-section">2.4 জাভা প্রোগ্রাম এ ওভারলোডেড মেথড এবং ওভাররিডেন মেথডের মধ্যে তুলনা... 
+            <ul class="toc-subsections">
+              <li class="toc-subsection">2.4.1 ওভাররিডেন মেথড</li>
+              <li class="toc-subsection">2.4.2 ওভারলোডেড মেথড ও ওভাররিডেন মেথডের পার্থক্য</li>
+            </ul>
+          </li>
+          <li class="toc-section">2.5 ইনস্ট্যান্স ভ্যারিয়েবল হাইডিং ও গার্বেজ কালেকশন...</li>
+        </ul>
+      </div>
+
+      <!-- অধ্যায় ৩: জাভাতে OPP -->
+      <div class="toc-chapter" data-chapter="3">
+        <h2 class="toc-chapter-title"><i class="fas fa-project-diagram"></i> অধ্যায় ৩: জাভাতে অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং (OPP)</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">৩.১ OOP এর মৌলিক ধারণা</li>
+          <li class="toc-section">৩.২ ইনহেরিটেন্স (উত্তরাধিকার)</li>
+          <li class="toc-section">৩.৩ পলিমরফিজম (বহুরূপতা)</li>
+          <li class="toc-section">৩.৪ এনক্যাপসুলেশন (তথ্য গোপনকরণ)</li>
+          <li class="toc-section">৩.৫ অ্যাবস্ট্রাকশন (অমূর্তকরণ)</li>
+        </ul>
+      </div>
+
+      <!-- অধ্যায় ৪: স্ট্রিংস এবং ক্যারেক্টর -->
+      <div class="toc-chapter" data-chapter="4">
+        <h2 class="toc-chapter-title"><i class="fas fa-font"></i> অধ্যায় ৪: স্ট্রিংস এবং ক্যারেক্টর</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">৪.১ স্ট্রিং ক্লাস ও ইমিউটেবিলিটি</li>
+          <li class="toc-section">৪.২ স্ট্রিং মেথডসমূহ (length, charAt, substring, etc.)</li>
+          <li class="toc-section">৪.৩ স্ট্রিংবাফার ও স্ট্রিংবিল্ডার</li>
+          <li class="toc-section">৪.৪ ক্যারেক্টর ক্লাস ও ইউটিলিটি মেথড</li>
+        </ul>
+      </div>
+
+      <!-- অধ্যায় ৫: এক্সপ্রেশন হ্যান্ডেলিং -->
+      <div class="toc-chapter" data-chapter="5">
+        <h2 class="toc-chapter-title"><i class="fas fa-exclamation-triangle"></i> অধ্যায় ৫: এক্সপ্রেশন হ্যান্ডেলিং</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">৫.১ এক্সসেপশন এর ধারণা ও টাইপ</li>
+          <li class="toc-section">৫.২ ট্রাই-ক্যাচ ব্লক</li>
+          <li class="toc-section">৫.৩ মাল্টিপল ক্যাচ ও নেস্টেড ট্রাই</li>
+          <li class="toc-section">৫.৪ ফাইনালি ব্লক</li>
+          <li class="toc-section">৫.৫ কাস্টম এক্সসেপশন তৈরি</li>
+        </ul>
+      </div>
+
+      <!-- অধ্যায় ৬: জাভা ডাটাবেস সংযোগ -->
+      <div class="toc-chapter" data-chapter="6">
+        <h2 class="toc-chapter-title"><i class="fas fa-database"></i> অধ্যায় ৬: জাভা ডাটাবেস সংযোগ</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">৬.১ JDBC ড্রাইভার ও সংযোগ স্থাপন</li>
+          <li class="toc-section">৬.২ স্টেটমেন্ট, প্রিপেয়ার্ড স্টেটমেন্ট</li>
+          <li class="toc-section">৬.৩ রেজাল্টসেট ও ডাটা রিট্রিভাল</li>
+          <li class="toc-section">৬.৪ ট্রানজেকশন ম্যানেজমেন্ট</li>
+        </ul>
+      </div>
+
+      <!-- অধ্যায় ৭: সুইং -->
+      <div class="toc-chapter" data-chapter="7">
+        <h2 class="toc-chapter-title"><i class="fas fa-window-maximize"></i> অধ্যায় ৭: সুইং (গ্রাফিক্যাল ইউজার ইন্টারফেস)</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">৭.১ সুইং কম্পোনেন্ট ও কন্টেইনার</li>
+          <li class="toc-section">৭.২ ইভেন্ট হ্যান্ডলিং মডেল</li>
+          <li class="toc-section">৭.৩ লেআউট ম্যানেজার (Flow, Border, Grid)</li>
+          <li class="toc-section">৭.৪ মেনু ও ডায়ালগ বক্স</li>
+        </ul>
+      </div>
+
+      <!-- অধ্যায় ৮: সার্ভলেট -->
+      <div class="toc-chapter" data-chapter="8">
+        <h2 class="toc-chapter-title"><i class="fas fa-server"></i> অধ্যায় ৮: সার্ভলেট (ওয়েব প্রোগ্রামিং)</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">৮.১ সার্ভলেট API ও লাইফ সাইকেল</li>
+          <li class="toc-section">৮.২ HttpServletRequest ও HttpServletResponse</li>
+          <li class="toc-section">৮.৩ সেশন ম্যানেজমেন্ট ও কুকি</li>
+          <li class="toc-section">৮.৪ ফিল্টার ও লিসেনার</li>
+        </ul>
+      </div>
+
+      <!-- অধ্যায় ৯: ইভেন্ট হ্যান্ডেলিং -->
+      <div class="toc-chapter" data-chapter="9">
+        <h2 class="toc-chapter-title"><i class="fas fa-mouse-pointer"></i> অধ্যায় ৯: ইভেন্ট হ্যান্ডেলিং</h2>
+        <ul class="toc-sections">
+          <li class="toc-section">৯.১ ইভেন্ট শ্রেণি ও উৎস</li>
+          <li class="toc-section">৯.২ লিসেনার ইন্টারফেস সমূহ</li>
+          <li class="toc-section">৯.৩ অ্যাডাপ্টার ক্লাস</li>
+          <li class="toc-section">৯.৪ অ্যাকশন ইভেন্ট ও ফোকাস ইভেন্ট</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footnote"><i class="fas fa-sparkles"></i> যেকোনো অধ্যায়ে ক্লিক করে সরাসরি সেই অধ্যায়ের পৃষ্ঠায় চলে যান। <i class="fas fa-sparkles"></i></p>
+  </main>
+
+  <!-- উন্নত ফুটার (better footer) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-info">
+        <small><strong>Application Development Using Java</strong></small>
+        <small>সূত্র: হক পাবলিকেশন্স · সংকলন : faizul islam riyad</small>
+      </div>
+      <div class="footer-links">
+        <a href="#" aria-label="facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" aria-label="instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Devloper"><i class="fa-solid fa-laptop-code"></i></a>
+        <a href="#" aria-label="top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ড্রপডাউন নিয়ন্ত্রণ
+      const dotsBtn = document.getElementById('chapterDotsBtn');
+      const dropdown = document.getElementById('chapterDropdown');
+      const currentDisplay = document.getElementById('currentChapterDisplay');
+
+      dotsBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('show');
+      });
+
+      dropdown.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+
+      const chapterItems = dropdown.querySelectorAll('li');
+      chapterItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const url = this.dataset.url;
+          if (url) {
+            window.location.href = url;
+          }
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        if (!dotsBtn.contains(event.target) && !dropdown.contains(event.target)) {
+          dropdown.classList.remove('show');
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      });
+
+      // অধ্যায় কার্ড ক্লিক -> সরাসরি চ্যাপ্টার পৃষ্ঠায়
+      const chapterCards = document.querySelectorAll('.toc-chapter');
+      chapterCards.forEach((card, index) => {
+        const chapterNum = card.dataset.chapter || (index + 1);
+        card.addEventListener('click', function() {
+          window.location.href = 'ch' + chapterNum + '.html';
+        });
+      });
+
+      // ব্যাক টু টপ বাটন
+      document.getElementById('backToTop').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
